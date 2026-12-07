@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cwnauwng0355a"]
+
+[ext_resource type="Shader" uid="uid://btgbm0tdfoeas" path="res://shaders/caustic.gdshader" id="1_q86gt"]
+
+[resource]
+shader = ExtResource("1_q86gt")
+shader_parameter/blend = 6.0
+shader_parameter/intensity = 5.5
+shader_parameter/density = 8.0
+shader_parameter/ambient = 0.4
+shader_parameter/falloff_start = 0.3
+shader_parameter/speed = 0.2000000095

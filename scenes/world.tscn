@@ -1,13 +1,19 @@
-[gd_scene load_steps=26 format=3 uid="uid://b6pswnq6ihprl"]
+[gd_scene load_steps=40 format=3 uid="uid://b6pswnq6ihprl"]
 
+[ext_resource type="Script" uid="uid://6t6r8p3qddrg" path="res://scripts/lighting_texture.gd" id="1_4mrxx"]
 [ext_resource type="Shader" uid="uid://dxiouycpouwon" path="res://shaders/depth_shader.gdshader" id="1_k0juu"]
 [ext_resource type="PackedScene" uid="uid://dgsfn0gh8on27" path="res://scenes/fish.tscn" id="2_71j4m"]
+[ext_resource type="Script" uid="uid://c5yhyklw41bmb" path="res://scripts/camera.gd" id="2_w7kh3"]
 [ext_resource type="Texture2D" uid="uid://dslki7di4c3oe" path="res://assets/reef_background.jpg" id="3_qfnet"]
 [ext_resource type="Shader" uid="uid://clu8gnvdi1b7a" path="res://shaders/floor.gdshader" id="4_71j4m"]
 [ext_resource type="Texture2D" uid="uid://f7d5lojxtnxv" path="res://assets/reef_2.jpg" id="4_i7141"]
+[ext_resource type="Material" uid="uid://cwnauwng0355a" path="res://shaders/caustic.tres" id="6_qfnet"]
+[ext_resource type="Texture2D" uid="uid://bj7f8da10korh" path="res://textures/bubble.tres" id="8_4mrxx"]
+[ext_resource type="Script" uid="uid://dm55l88md1ygb" path="res://scripts/click_particles_handler.gd" id="11_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://b26nknu55wla4" path="res://scenes/click_particle_emitter.tscn" id="12_q5onr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tlwt5"]
-render_priority = 0
+render_priority = -1
 shader = ExtResource("1_k0juu")
 shader_parameter/shimmer_strength = 0.002000000095
 shader_parameter/shimmer_speed = 0.6
@@ -25,24 +31,67 @@ sky_material = SubResource("PhysicalSkyMaterial_f3sb7")
 background_color = Color(0.2646182, 0.00086943386, 0.5471983, 1)
 sky = SubResource("Sky_f3sb7")
 ambient_light_source = 2
-ambient_light_color = Color(0.5982849, 0.41116068, 0.99998695, 1)
-ambient_light_energy = 0.3
-glow_enabled = true
-fog_enabled = true
+ambient_light_color = Color(0.5688426, 0.33619946, 1, 1)
+ambient_light_energy = 0.4
+ssao_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.035402533, 0.14268368, 0.21695372, 1)
-fog_density = 0.442
-fog_depth_curve = 0.3298779
+fog_light_color = Color(0.22979057, 0.45141774, 0.83208185, 1)
+fog_density = 0.3441
+fog_depth_curve = 0.870556
 fog_depth_begin = 0.0
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.45
-volumetric_fog_albedo = Color(0.16470589, 0.34117648, 0.9372549, 1)
-volumetric_fog_emission_energy = 0.0
-volumetric_fog_anisotropy = 0.03
+volumetric_fog_albedo = Color(0.63687396, 0.7469743, 0.99442357, 1)
+volumetric_fog_emission = Color(0.003119402, 0.14371914, 0.6760313, 1)
+volumetric_fog_emission_energy = 0.1
+volumetric_fog_anisotropy = 0.0
+volumetric_fog_length = 14.0
 volumetric_fog_detail_spread = 1.60766
-volumetric_fog_ambient_inject = 0.6
+volumetric_fog_ambient_inject = 0.2
+volumetric_fog_sky_affect = 0.0
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_fj7yv"]
+
+[sub_resource type="Curve" id="Curve_i7141"]
+_data = [Vector2(0.060606062, 0.078651786), 0.0, 0.0, 0, 0, Vector2(0.18939394, 0.6966293), 0.0, 0.0, 0, 0, Vector2(0.40909094, 1), 0.0, 0.0, 0, 0, Vector2(0.70454544, 1), 0.0, 0.0, 0, 0, Vector2(0.8712122, 0.6629214), 0.0, 0.0, 0, 0, Vector2(1, 0.10112369), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="CurveTexture" id="CurveTexture_4mrxx"]
+curve = SubResource("Curve_i7141")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i7141"]
+lifetime_randomness = 0.4
+emission_shape_scale = Vector3(3, 2, 3)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0.5, 1, 0.5)
+spread = 180.0
+initial_velocity_min = 0.01
+initial_velocity_max = 0.02
+gravity = Vector3(0, 0.1, 0)
+scale_min = 0.5
+scale_max = 1.1
+alpha_curve = SubResource("CurveTexture_4mrxx")
+turbulence_enabled = true
+turbulence_noise_strength = 0.1
+turbulence_noise_scale = 3.0
+turbulence_noise_speed_random = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7141"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.28631014, 0.00088223664, 0.65284467, 1)
+albedo_texture = ExtResource("8_4mrxx")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+proximity_fade_distance = 0.2
+
+[sub_resource type="QuadMesh" id="QuadMesh_4mrxx"]
+material = SubResource("StandardMaterial3D_i7141")
+size = Vector2(0.04, 0.04)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqk2v"]
 albedo_texture = ExtResource("3_qfnet")
@@ -50,6 +99,19 @@ albedo_texture = ExtResource("3_qfnet")
 [sub_resource type="QuadMesh" id="QuadMesh_036b0"]
 material = SubResource("StandardMaterial3D_aqk2v")
 size = Vector2(20, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q5onr"]
+size = Vector3(10, 5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_036b0"]
+albedo_texture = ExtResource("4_i7141")
+
+[sub_resource type="QuadMesh" id="QuadMesh_dwbse"]
+material = SubResource("StandardMaterial3D_036b0")
+size = Vector2(10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jhx03"]
+size = Vector3(8.854614, 7, 1)
 
 [sub_resource type="Gradient" id="Gradient_71j4m"]
 offsets = PackedFloat32Array(0.10655738, 0.47540984, 0.8360656, 1)
@@ -106,41 +168,127 @@ size = Vector2(10, 10)
 subdivide_width = 300
 subdivide_depth = 300
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_036b0"]
-albedo_texture = ExtResource("4_i7141")
+[sub_resource type="BoxShape3D" id="BoxShape3D_o8fc1"]
+size = Vector3(10, 0.5, 10)
 
-[sub_resource type="QuadMesh" id="QuadMesh_dwbse"]
-material = SubResource("StandardMaterial3D_036b0")
-size = Vector2(10, 10)
-
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" node_paths=PackedStringArray("sub_viewport", "lights")]
+script = ExtResource("1_4mrxx")
+sub_viewport = NodePath("SubViewport")
+lights = [NodePath("SpotLight3D"), NodePath("SpotLight3D2")]
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(0.53328294, 0.14919136, -0.8326772, 0.033293467, 0.97986114, 0.19688502, 0.8452815, -0.13271813, 0.5175762, 4.415954, 0.8315706, 1.6336088)
 fov = 81.6
+script = ExtResource("2_w7kh3")
 
 [node name="depth_shader" type="MeshInstance3D" parent="Camera3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.142787e-05, -0.04389918)
+transform = Transform3D(1, 1.4901161e-08, 0, 0, 1, 7.450581e-09, 5.9604645e-08, -7.450581e-09, 1, -2.3841858e-07, -2.1457672e-05, -0.04389906)
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_aqk2v")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
-transform = Transform3D(0.36952984, 0.76268727, -0.53080684, -0.0045698904, 0.5727246, 0.81973517, 0.9292077, -0.30049086, 0.21512422, 3.6103659, 4.602554, 1.3877945)
+transform = Transform3D(0.36748827, 0.75562483, -0.5422023, 0.15303728, 0.52591765, 0.83665407, 0.9173505, -0.39043778, 0.07762982, 3.6103659, 4.602554, 1.3877945)
 light_color = Color(0.6734852, 0.39619747, 1, 1)
-light_energy = 3.883
+light_energy = 4.0
 light_indirect_energy = 6.903
+light_volumetric_fog_energy = 0.1
+shadow_enabled = true
+shadow_opacity = 0.45
+shadow_blur = 6.5
+spot_range = 12.279
+spot_angle = 30.0
+spot_angle_attenuation = 1.0352656
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="."]
+transform = Transform3D(0.78358984, 0.6171693, 0.071337126, -0.41723514, 0.43768227, 0.7964604, 0.4603279, -0.65386266, 0.6004681, 8.787352, 3.7150521, 4.0313416)
+light_color = Color(1, 0.21988544, 0.33930194, 1)
+light_energy = 4.9
 light_volumetric_fog_energy = 0.3
-light_size = 0.058
-spot_range = 10.344
-spot_angle = 19.99
+shadow_enabled = true
+shadow_transmittance_bias = -1.599
+shadow_opacity = 0.45
+shadow_blur = 5.285
+spot_range = 15.486
+spot_angle = 45.11
+spot_angle_attenuation = 1.0352657
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_f3sb7")
 camera_attributes = SubResource("CameraAttributesPractical_fj7yv")
 
-[node name="fish" parent="." instance=ExtResource("2_71j4m")]
-transform = Transform3D(-0.11103982, 0, 0.58963567, 0, 0.6, 0, -0.58963567, 0, -0.11103982, 8.66864, 0.10067487, 0.5389322)
+[node name="SubViewport" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(256, 256)
+
+[node name="ColorRect" type="ColorRect" parent="SubViewport"]
+material = ExtResource("6_qfnet")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.24774, 0.9873327, 1.5768199)
+amount = 80
+lifetime = 8.0
+preprocess = 6.0
+randomness = 1.0
+visibility_aabb = AABB(-4.5334525, -3.6232266, -5.6422343, 10.299176, 7.683146, 11.224888)
+process_material = SubResource("ParticleProcessMaterial_i7141")
+draw_pass_1 = SubResource("QuadMesh_4mrxx")
+
+[node name="ClickParticlesHandler" type="Node3D" parent="." node_paths=PackedStringArray("camera")]
+script = ExtResource("11_e3hyu")
+camera = NodePath("../Camera3D")
+particle_scene = ExtResource("12_q5onr")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="background" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7439218, -1.0787234)
+mesh = SubResource("QuadMesh_036b0")
+skeleton = NodePath("../..")
+
+[node name="Area3D" type="Area3D" parent="Walls/background"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7439218, 1.0787234)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/background/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0903664, 1.8587618, -1.2439225)
+shape = SubResource("BoxShape3D_q5onr")
+
+[node name="side" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(0.019773344, 0, -0.9998045, 0, 1, 0, 0.9998045, 0, 0.019773344, 9.899329, 1.6915019, 1.3982563)
+mesh = SubResource("QuadMesh_dwbse")
+skeleton = NodePath("../..")
+
+[node name="Area3D" type="Area3D" parent="Walls/side"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/side/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4348315, 0, -0.38045406)
+shape = SubResource("BoxShape3D_jhx03")
+
+[node name="floor" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2871594, -0.646086, 0.79939616)
+mesh = SubResource("PlaneMesh_tlwt5")
+skeleton = NodePath("../..")
+
+[node name="Area3D" type="Area3D" parent="Walls/floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/floor/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.063878536, 0.08553207, 0.49381196)
+shape = SubResource("BoxShape3D_o8fc1")
+
+[node name="fish" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("2_71j4m")]
+transform = Transform3D(0.12313844, 0, 0.5872282, 0, 0.6, 0, -0.5872282, 0, 0.12313844, 6.925391, -0.19187593, 0.80343866)
+camera = NodePath("../Camera3D")
+bounding_box = AABB(5.8, 0.2, -0.25, 3, 1.6, 3)
+move_angle_threshold = 6.0
+vertical_speed = 0.2
+rotation_speed = 60.0
 
 [node name="Skeleton3D" parent="fish/Armature" index="0"]
 bones/0/rotation = Quaternion(-0.008920699, -0.010658408, -0.6352934, 0.77214575)
@@ -152,26 +300,5 @@ bones/5/rotation = Quaternion(-0.00011681364, -1.512609e-06, 0.013067113, 0.9999
 
 [node name="AnimationPlayer" parent="fish" index="1"]
 autoplay = "ArmatureAction"
-
-[node name="background" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7439218, -1.0787234)
-mesh = SubResource("QuadMesh_036b0")
-
-[node name="floor" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2871594, -0.646086, 0.79939616)
-mesh = SubResource("PlaneMesh_tlwt5")
-
-[node name="side" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.019773344, 0, -0.9998045, 0, 1, 0, 0.9998045, 0, 0.019773344, 9.899329, 1.6915019, 1.3982563)
-mesh = SubResource("QuadMesh_dwbse")
-
-[node name="SpotLight3D2" type="SpotLight3D" parent="."]
-transform = Transform3D(0.7835898, 0.61716926, 0.07133719, -0.47664228, 0.52354175, 0.7061984, 0.39849603, -0.5873722, 0.704411, 8.787352, 3.7150521, 4.0313416)
-light_color = Color(1, 0.21988544, 0.33930194, 1)
-light_energy = 4.426
-light_volumetric_fog_energy = 0.9
-spot_range = 15.486
-spot_angle = 39.54
-spot_angle_attenuation = 1.2745616
 
 [editable path="fish"]

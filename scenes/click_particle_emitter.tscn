@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://b26nknu55wla4"]
+
+[ext_resource type="Script" uid="uid://6urj1g5noh27" path="res://scripts/click_particle_emitter.gd" id="1_cc86n"]
+[ext_resource type="Texture2D" uid="uid://bj7f8da10korh" path="res://textures/bubble.tres" id="1_k2gf0"]
+
+[sub_resource type="Curve" id="Curve_k2gf0"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.121212125, 1), 0.0, 0.0, 0, 0, Vector2(0.4318182, 1), 0.0, 0.0, 0, 0, Vector2(0.6287879, 0.7191012), 0.0, 0.0, 0, 0, Vector2(0.8484848, 0.44943827), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="CurveTexture" id="CurveTexture_124rl"]
+curve = SubResource("Curve_k2gf0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_124rl"]
+lifetime_randomness = 0.3
+emission_shape = 1
+emission_sphere_radius = 0.1
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 0.049999997
+initial_velocity_max = 0.11
+radial_velocity_min = 0.029977648
+radial_velocity_max = 0.09997764
+gravity = Vector3(0, 0, 0)
+scale_min = 0.79999995
+scale_max = 1.1
+alpha_curve = SubResource("CurveTexture_124rl")
+hue_variation_min = -0.100000024
+hue_variation_max = 0.09999997
+turbulence_enabled = true
+turbulence_noise_strength = 0.3
+turbulence_influence_min = 0.030000001
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y0gjf"]
+transparency = 1
+albedo_color = Color(0.14490676, 2.1033138e-05, 0.570538, 1)
+albedo_texture = ExtResource("1_k2gf0")
+billboard_mode = 1
+proximity_fade_enabled = true
+proximity_fade_distance = 0.1
+
+[sub_resource type="QuadMesh" id="QuadMesh_0utxf"]
+material = SubResource("StandardMaterial3D_y0gjf")
+size = Vector2(0.1, 0.1)
+
+[node name="ClickParticleEmitter" type="GPUParticles3D"]
+emitting = false
+amount = 10
+lifetime = 3.0
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_124rl")
+draw_pass_1 = SubResource("QuadMesh_0utxf")
+script = ExtResource("1_cc86n")
