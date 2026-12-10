@@ -286,9 +286,15 @@ shape = SubResource("BoxShape3D_o8fc1")
 transform = Transform3D(0.12313844, 0, 0.5872282, 0, 0.6, 0, -0.5872282, 0, 0.12313844, 6.925391, -0.19187593, 0.80343866)
 camera = NodePath("../Camera3D")
 bounding_box = AABB(5.8, 0.2, -0.25, 3, 1.6, 3)
-move_angle_threshold = 6.0
-vertical_speed = 0.2
-rotation_speed = 60.0
+global_speed_scale = 1.1
+max_speed_scale = 1.7
+min_speed_scale = 0.5
+horizontal_speed = 0.6
+horizontal_acceleration = 0.4
+horizontal_deceleration = 0.5
+move_angle_threshold = 32.0
+vertical_speed = 0.3
+rotation_speed = 80.0
 
 [node name="Skeleton3D" parent="fish/Armature" index="0"]
 bones/0/rotation = Quaternion(-0.008920699, -0.010658408, -0.6352934, 0.77214575)

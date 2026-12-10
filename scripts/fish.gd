@@ -3,9 +3,16 @@ extends Node3D
 var has_goal: bool = false
 var goal_location: Vector3
 
+@export var animations: AnimationPlayer
+
 @export var camera: SceneCamera
 @export var bounding_box: AABB
 @export var goal_distance_buffer: float = 0.1
+
+@export_group("Speed Scale")
+@export var global_speed_scale: float = 1.2
+@export var max_speed_scale: float = 2.0
+@export var min_speed_scale: float = 0.6
 
 @export_group("Horizontal Movement")
 @export var horizontal_speed: float = 0.4
@@ -19,11 +26,11 @@ var goal_location: Vector3
 @export var vertical_deceleration: float = 0.2
 
 @export_group("Rotation")
-## Maximum turn speed in degrees per second.
+## deg/second.
 @export var rotation_speed: float = 40.0
-## Angular acceleration in degrees per second squared.
+## deg/second squared.
 @export var rotation_acceleration: float = 80.0
-## Angular deceleration in degrees per second squared.
+## deg/second squared.
 @export var rotation_deceleration: float = 100.0
 
 @export_group("Goal Time Range")
@@ -32,10 +39,10 @@ var goal_location: Vector3
 
 var time_to_next_goal: float
 
-# Tracked velocities for smooth acceleration and deceleration
 var current_horizontal_speed: float = 0.0
 var current_vertical_velocity: float = 0.0
-var current_angular_velocity: float = 0.0 # Stored in radians/sec
+# radians/sec
+var current_angular_velocity: float = 0.0 
 
 func set_next_goal_time() -> void:
 	time_to_next_goal = randf_range(min_goal_time, max_goal_time)
@@ -111,7 +118,6 @@ func _process(delta: float) -> void:
 		rot_step = clampf(rot_step, -absf(angle_diff), absf(angle_diff))
 	global_rotation.y = wrapf(global_rotation.y + rot_step, -PI, PI)
 
-	# Apply horizontal acceleration/deceleration
 	current_horizontal_speed = _approach_velocity(
 		current_horizontal_speed,
 		desired_horiz_speed,
@@ -119,6 +125,7 @@ func _process(delta: float) -> void:
 		horizontal_deceleration,
 		delta
 	)
+	animations.speed_scale = remap(current_horizontal_speed, 0.0, horizontal_speed, min_speed_scale, max_speed_scale) * global_speed_scale
 	if current_horizontal_speed > 0.0:
 		if has_horizontal_target:
 			global_position = global_position.move_toward(flat_goal, current_horizontal_speed * delta)

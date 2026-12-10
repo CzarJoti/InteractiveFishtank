@@ -3,8 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://bs21e00sjkmw3" path="res://assets/fish.glb" id="1_xu20i"]
 [ext_resource type="Script" uid="uid://855owwlv3jtc" path="res://scripts/fish.gd" id="2_8g0i4"]
 
-[node name="fish" instance=ExtResource("1_xu20i")]
+[node name="fish" node_paths=PackedStringArray("animations") instance=ExtResource("1_xu20i")]
 script = ExtResource("2_8g0i4")
+animations = NodePath("AnimationPlayer")
 
 [node name="Armature" parent="." index="0"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.06419328, 1.7055827, 0)
